@@ -1,0 +1,7 @@
+pytest>=8.2
+pytest-html>=4.1
+requests>=2.32
+playwright>=1.44
+selenium>=4.21
+webdriver-manager>=4.0
+python-dotenv>=1.0
