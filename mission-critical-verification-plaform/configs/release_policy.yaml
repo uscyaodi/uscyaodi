@@ -1,0 +1,17 @@
+release:
+  name: autonomy-stack-release-candidate
+  required_suites:
+    - unit
+    - sitl
+    - performance
+  minimum_mission_success_rate: 0.95
+  maximum_safety_violations: 0
+  maximum_critical_failures: 0
+  performance_budgets:
+    p95_latency_ms: 160
+    cpu_percent: 72
+    memory_mb: 512
+  required_environments:
+    - ci
+    - cloud-sim
+    - edge-container

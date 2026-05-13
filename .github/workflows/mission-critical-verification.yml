@@ -1,0 +1,48 @@
+name: Mission Critical Verification Platform
+
+on:
+  pull_request:
+    paths:
+      - "mission-critical-verification-plaform/**"
+      - ".github/workflows/mission-critical-verification.yml"
+  push:
+    branches:
+      - Dev
+    paths:
+      - "mission-critical-verification-plaform/**"
+      - ".github/workflows/mission-critical-verification.yml"
+
+jobs:
+  release-verification:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mission-critical-verification-plaform
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Run unit, SITL, and performance suites
+        run: python -m pytest -q
+
+      - name: Evaluate release gate
+        run: |
+          python -m mcverify.cli run-release \
+            --policy configs/release_policy.yaml \
+            --baseline configs/performance_baseline.json \
+            --out reports
+
+      - name: Upload verification reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: mission-critical-verification-reports
+          path: mission-critical-verification-plaform/reports

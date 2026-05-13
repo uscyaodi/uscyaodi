@@ -1,0 +1,16 @@
+services:
+  verification:
+    build: .
+    command:
+      - python
+      - -m
+      - mcverify.cli
+      - run-release
+      - --policy
+      - configs/release_policy.yaml
+      - --baseline
+      - configs/performance_baseline.json
+      - --out
+      - reports
+    volumes:
+      - ./reports:/app/reports

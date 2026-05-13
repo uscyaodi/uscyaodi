@@ -1,0 +1,15 @@
+{
+  "build_id": "baseline-2026.05",
+  "metrics": {
+    "p95_latency_ms": 145,
+    "cpu_percent": 64,
+    "memory_mb": 448,
+    "mission_completion_seconds": 38.5
+  },
+  "allowed_regression_percent": {
+    "p95_latency_ms": 10,
+    "cpu_percent": 12,
+    "memory_mb": 15,
+    "mission_completion_seconds": 8
+  }
+}
